@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+:root {
+  --tb-navy-950: #061021;
+  --tb-navy-900: #0a1931;
+  --tb-navy-800: #11274a;
+  --tb-blue-600: #1d4ed8;
+  --tb-blue-500: #2563eb;
+  --tb-cyan-500: #0284c7;
+  --tb-slate-50: #f6f8fc;
+  --tb-slate-100: #edf2f7;
+  --tb-slate-200: #dbe3ee;
+  --tb-slate-600: #475569;
+  --tb-slate-800: #1e293b;
+  --tb-slate-900: #0f172a;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--tb-slate-50);
+    color: var(--tb-slate-900);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--tb-blue-500);
+    outline-offset: 2px;
+  }
+}
+
+/* Single-row accessible tablist with non-color-only indicator (WCAG 1.4.1) */
+.canvas-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: thin;
+  border-block-end: 1px solid var(--tb-slate-200);
+}
+
+.canvas-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  white-space: nowrap;
+}
+
+.canvas-tab[aria-selected="true"] {
+  color: var(--tb-blue-600);
+}
+
+.canvas-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  border-block-end: 3px solid var(--tb-blue-600);
+}
+
+/* Responsive table with container query & sticky headers */
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  border: 1px solid var(--tb-slate-200);
+  border-radius: 0.75rem;
+  background: #ffffff;
+}
+
+.responsive-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.responsive-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+  background: #f1f5f9;
+}
+
+.responsive-table th,
+.responsive-table td {
+  padding: 0.875rem 1rem;
+  border-block-end: 1px solid #e2e8f0;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+.responsive-table thead th {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.responsive-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #ffffff;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+@container (width < 640px) {
+  .responsive-table,
+  .responsive-table thead,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table th,
+  .responsive-table td {
+    display: block;
+  }
+
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table tbody tr {
+    margin: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 0.625rem;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .responsive-table tbody th {
+    position: static;
+    background: #eff6ff;
+    border-block-end: 1px solid #dbeafe;
+    font-size: 0.9rem;
+  }
+
+  .responsive-table td {
+    border-block-end: 1px solid #f1f5f9;
+  }
+
+  .responsive-table td:last-child {
+    border-block-end: 0;
+  }
+
+  .responsive-table td[data-label]::before {
+    content: attr(data-label) ": ";
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #475569;
+    margin-block-end: 0.2rem;
+  }
+}
+
+/* Print / PDF Export Styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .responsive-table {
+    font-size: 8pt;
+  }
+
+  .responsive-table th,
+  .responsive-table td {
+    padding: 4pt 5pt;
+  }
+
+  .responsive-table thead {
+    display: table-header-group;
+  }
+
+  .responsive-table tbody tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .table-wrapper {
+    overflow: visible !important;
+    border: 1px solid #94a3b8 !important;
+    container-type: normal !important;
+  }
+
+  .responsive-table thead {
+    position: static !important;
+  }
+
+  .responsive-table tbody th {
+    position: static !important;
+  }
+}
