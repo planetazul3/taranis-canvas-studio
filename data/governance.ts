@@ -59,7 +59,7 @@ export const MANDATORY_AUTONOMY_LIMITS = [
   {
     scope: "Transversal",
     prohibition:
-      "La IA no puede aprobar ni rechazar créditos de forma autónoma (Art. 20 LGPD y política interna).",
+      "Política interna propuesta: Taranis Black no delegará a sistemas de IA la aprobación o rechazo autónomo de créditos. Esta restricción constituye un control interno de gobernanza. El artículo 20 de la LGPD contempla el derecho a solicitar revisión de decisiones tomadas únicamente mediante tratamiento automatizado que afecten los intereses del titular, incluida la definición de perfil personal, profesional, de consumo y de crédito. La aplicabilidad está condicionada a la naturaleza de los datos, los titulares y el tratamiento.",
     permittedRole:
       "Extraer datos documentales (OCR), detectar faltantes o inconsistencias, resumir expedientes con cita de fuentes.",
   },
